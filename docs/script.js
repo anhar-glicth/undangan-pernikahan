@@ -175,3 +175,37 @@ if (musicControl) {
         }
     });
 }
+
+// --- 8. Falling Petal Effect ---
+function createPetal() {
+    const petal = document.createElement('div');
+    petal.classList.add('petal');
+    
+    // Randomize petal properties
+    const flowers = ['🌸', '🍃', '🌹', '✨'];
+    petal.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+    
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.animationDuration = Math.random() * 3 + 4 + 's'; // 4-7s
+    petal.style.opacity = Math.random();
+    petal.style.fontSize = Math.random() * 10 + 10 + 'px';
+    
+    document.body.appendChild(petal);
+    
+    // Remove petal after animation
+    setTimeout(() => {
+        petal.remove();
+    }, 7000);
+}
+
+// Spawn petals periodically
+setInterval(createPetal, 1000); // Create a petal every second
+
+// --- 9. Smooth Scroll & Parallax Effect ---
+window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const home = document.getElementById('home');
+    if (home) {
+        home.style.backgroundPositionY = (scrolled * 0.5) + 'px';
+    }
+});
